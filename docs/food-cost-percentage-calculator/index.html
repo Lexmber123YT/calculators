@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Cost Percentage Calculator: Menu Price for Your Target | ClearDayTrackers</title>
+<meta name="description" content="Free food cost percentage calculator for food trucks and small kitchens. Plate cost with packaging, food cost % at your price, profit per plate after card fees, and the menu price that hits your target.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/food-cost-percentage-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #A63A2B; --accent-soft: #f8e9e6;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Food truck</p>
+  <h1>Food cost percentage calculator: what should this item sell for?</h1>
+  <div class="rule"></div>
+  <p class="lede">Food cost % is what one plate costs you divided by its menu price. The quick version counts the ingredients and stops. This one adds the packaging, takes the card fee off each sale, and gives the menu price that hits your target, rounded up to a price you can put on the board.</p>
+
+  <form class="calc" data-calc="food-cost-percentage-calculator" novalidate>
+    <fieldset>
+      <legend>One menu item</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-price">Menu price</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-price" name="price" inputmode="decimal" value="13.50"></div>
+          <span class="hint">Before sales tax</span>
+        </div>
+        <div class="field">
+          <label for="f-ingredients">Ingredients per plate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-ingredients" name="ingredients" inputmode="decimal" value="3.72"></div>
+          <span class="hint">Add up the recipe for one serving</span>
+        </div>
+        <div class="field">
+          <label for="f-packaging">Packaging per plate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-packaging" name="packaging" inputmode="decimal" value="0.55"></div>
+          <span class="hint">Boat, foil, lid, napkins, fork. 0 = none</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your targets</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-target">Food cost target</label>
+          <div class="inbox"><input id="f-target" name="target" inputmode="decimal" value="30"><span class="unit">%</span></div>
+          <span class="hint">Of the menu price. Trucks often aim for 25-35%</span>
+        </div>
+        <div class="field">
+          <label for="f-card">Card and app fees</label>
+          <div class="inbox"><input id="f-card" name="card" inputmode="decimal" value="2.7"><span class="unit">%</span></div>
+          <span class="hint">A blend of cash and card sales</span>
+        </div>
+        <div class="field">
+          <label for="f-rise">What-if: ingredients rise</label>
+          <div class="inbox"><input id="f-rise" name="rise" inputmode="decimal" value="10"><span class="unit">%</span></div>
+          <span class="hint">0 = skip this test</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Food cost %</div>
+      <div class="big"><b data-out="fcp" data-format="pct"></b></div>
+      <ul class="rows">
+        <li><span>Cost per plate</span><b data-out="cost" data-format="money"></b></li>
+        <li><span>Card and app fee</span><b data-out="fee" data-format="money"></b></li>
+        <li><span>Profit per plate</span><b data-out="profit" data-format="money"></b></li>
+        <li><span>Profit margin per plate</span><b data-out="margin" data-format="pct"></b></li>
+        <li><span>Price to hit your target</span><b data-out="price_at" data-format="money"></b></li>
+        <li><span>Food cost % if ingredients rise</span><b data-out="fcp_rise" data-format="pct"></b></li>
+        <li><span>Verdict</span><b data-out="verdict" data-format="text"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Cost per plate is the ingredients plus the packaging. Food cost % is that cost divided by your menu price. The card and app fee is your fee % of the price, to the cent. Profit per plate is the price minus the cost and the fee. Profit margin is that profit as a share of the price.</p>
+    <p>The price to hit your target is the cost per plate divided by your target %, rounded up to the next quarter, so it is a price you can print. If your food cost % is at or under the target, the verdict says On target. If not, it gives the price to charge.</p>
+    <p>The what-if raises only the ingredients by your %, not the packaging, and shows the new food cost %. If an item is on target today but would slip over, the verdict says so. Profit per plate here is before the truck, fuel, booth fees, helpers and your own time: those come out of what is left.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Packaging is part of the plate. A boat, foil, a lid and napkins can add 30 to 75 cents (rough), and that is a lot on a $6 item.</li>
+      <li>"Cost divided by target" gives an odd number like $14.24. The page rounds up to a quarter, so the price on the board still hits the target.</li>
+      <li>Card and app fees come off every sale. They don't change food cost %, but they do cut what each plate leaves you.</li>
+      <li>An item that just passes today can fail after one price rise. Look at the what-if line for those.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page costs one item from a total you type. The Food Truck Event Profit &amp; Tax Set-Aside Kit is an Excel workbook (.xlsx). It costs your whole menu from your ingredient prices and recipes (with trim and waste), shows every item's food cost % and the price that hits your target, scores which spots and events pay per hour, and sets money aside for tax.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4614418697">See the Food Truck Event Profit &amp; Tax Set-Aside Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4615705225">the food truck bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="food-truck" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../food-truck-event-profit-calculator/">food truck event profit</a>, <a href="../catering-quote-calculator/">catering quote</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/food-cost-percentage-calculator.js"></script>
+</body>
+</html>

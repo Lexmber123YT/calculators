@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CACFP Reimbursement Calculator 2026-2027: Tier I &amp; II | ClearDayTrackers</title>
+<meta name="description" content="Free CACFP reimbursement calculator for home daycare. Meals and snacks counted this month times your sponsor's rates (2026-27 USDA Tier I and Tier II rates filled in), against your real food bill.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/cacfp-reimbursement-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #4E7F3A; --accent-soft: #EDF4E2;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Home daycare</p>
+  <h1>CACFP reimbursement calculator: what will the food program pay this month?</h1>
+  <div class="rule"></div>
+  <p class="lede">Count the meals and snacks you served and can claim, times the rate for each. That is the estimate. Then set it against what the groceries really cost, so you know if the food program covers your food or if part of it comes out of your pocket.</p>
+
+  <form class="calc" data-calc="cacfp-reimbursement-calculator" novalidate>
+    <fieldset>
+      <legend>Counted this month</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-breakfasts">Breakfasts</label>
+          <div class="inbox"><input id="f-breakfasts" name="breakfasts" inputmode="numeric" value="102"></div>
+          <span class="hint">All children, whole month</span>
+        </div>
+        <div class="field">
+          <label for="f-lunches">Lunches + suppers</label>
+          <div class="inbox"><input id="f-lunches" name="lunches" inputmode="numeric" value="113"></div>
+          <span class="hint">They pay the same rate</span>
+        </div>
+        <div class="field">
+          <label for="f-snacks">Snacks</label>
+          <div class="inbox"><input id="f-snacks" name="snacks" inputmode="numeric" value="118"></div>
+          <span class="hint">Only ones you can claim</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your sponsor's rates (per meal)</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-rate_b">Breakfast rate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate_b" name="rate_b" inputmode="decimal" value="0.62"></div>
+          <span class="hint">Filled in: USDA Tier II, 2026-27</span>
+        </div>
+        <div class="field">
+          <label for="f-rate_l">Lunch or supper rate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate_l" name="rate_l" inputmode="decimal" value="1.99"></div>
+          <span class="hint">Tier I is $3.31</span>
+        </div>
+        <div class="field">
+          <label for="f-rate_s">Snack rate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate_s" name="rate_s" inputmode="decimal" value="0.27"></div>
+          <span class="hint">Tier I is $0.98</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your real food cost</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-food">Food bought this month</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-food" name="food" inputmode="decimal" value="548.27"></div>
+          <span class="hint">Food only, no paper towels</span>
+        </div>
+        <div class="field">
+          <label for="f-days">Child-days</label>
+          <div class="inbox"><input id="f-days" name="days" inputmode="numeric" value="118"><span class="unit">days</span></div>
+          <span class="hint">One child here one day = 1</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Estimated reimbursement this month</div>
+      <div class="big"><b data-out="est" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Food cost per child-day</span><b data-out="cost_day" data-format="money"></b></li>
+        <li><span>Estimate per child-day</span><b data-out="reimb_day" data-format="money"></b></li>
+        <li><span>Gap (estimate minus food)</span><b data-out="gap" data-format="money"></b></li>
+        <li><span>Food the program covers</span><b data-out="covered" data-format="money"></b></li>
+        <li><span>Out of your pocket</span><b data-out="pocket" data-format="money"></b></li>
+        <li><span>Beyond the food bill</span><b data-out="beyond" data-format="money"></b></li>
+        <li><span>Share of food covered</span><b data-out="share" data-format="pct"></b></li>
+      </ul>
+      <p class="hint"><b data-out="summary" data-format="text"></b></p>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Each breakfast counted is paid the breakfast rate, each lunch or supper the lunch rate, each snack the snack rate. Add them up and that is the estimated reimbursement. Then the food bill: divide it by child-days to get the real food cost per child per day, and take it away from the estimate to see the gap. A minus gap is the part of the groceries the program does not cover.</p>
+    <p>Count only meals you can claim: on a day the child was here, within your sponsor's daily limit (most often 2 meals and 1 snack, or 1 meal and 2 snacks, per child per day), for children enrolled in the program. The kit counts that for you from the attendance marks. This page takes the totals.</p>
+    <h2>The 2026-2027 rates for day care homes</h2>
+    <p>Rates change every July 1. These are the USDA day care home rates for July 1, 2026 to June 30, 2027, from the USDA notice in the Federal Register published July 27, 2026 (FR Doc. 2026-15071). Breakfast / lunch or supper / snack:</p>
+    <ul>
+      <li>Contiguous US, Tier I: $1.74 / $3.31 / $0.98</li>
+      <li>Contiguous US, Tier II: $0.62 / $1.99 / $0.27</li>
+      <li>Alaska, Tier I: $2.79 / $5.36 / $1.59</li>
+      <li>Alaska, Tier II: $0.98 / $3.23 / $0.44</li>
+      <li>Hawaii (also Guam, Puerto Rico, Virgin Islands), Tier I: $2.25 / $4.30 / $1.28</li>
+      <li>Hawaii (same), Tier II: $0.79 / $2.59 / $0.35</li>
+    </ul>
+    <p>Alaska and Hawaii are paid more than the rest of the country, and Washington, D.C. uses the contiguous rates. Still type your sponsor's current rates: they set your tier and send the claim. The boxes come filled in with Tier II for the contiguous US. A Tier II home with some children approved at Tier I: run the page once for each tier and add the two estimates.</p>
+    <p>The sample is the kit's sample month: 118 child-days, $548.27 of food. At Tier II it pays about $320, so about 58% of the food. The same meals at Tier I come to about $667, $119 more than the food. This is an estimate, not a claim. Your sponsor decides what is paid.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Rate tables tell you what one meal pays, not whether the month covers your groceries. The gap per child-day is the number to watch.</li>
+      <li>Meals over the daily limit, or on a day a child was marked absent, are not paid. Counting them makes the estimate too high.</li>
+      <li>Tier II homes can often claim some children at Tier I once the family's income form is on file. Ask your sponsor.</li>
+      <li>Paper towels and wipes are not food. Leave them out of the food bill or the food cost looks higher than it is.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page takes the month's totals at one tier. The Home Daycare Enrollment, Attendance &amp; Food Program Kit is an Excel workbook (.xlsx). You mark attendance and each meal on a month grid, it counts the claimable meals per child within the daily limit, mixes Tier I and Tier II children, logs grocery receipts (non-food left out), checks the grid before you send the claim, keeps a month-by-month log and tracks open spots and the waitlist. You type your own sponsor's rates.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4611043745">See the Daycare Food Program &amp; Attendance Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4611056819">the home daycare bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="daycare" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../home-daycare-rate-calculator/">home daycare rates</a>, <a href="../daycare-late-pickup-fee-calculator/">daycare late pickup fee</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/cacfp-reimbursement-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon No-Show Fee Calculator: What No-Shows Cost You | ClearDayTrackers</title>
+<meta name="description" content="Free salon no-show fee calculator for hair stylists and booth renters. What no-shows and late cancels cost you a month and a year, the fee your policy gives, and how much a deposit really covers.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/salon-no-show-fee-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #A65A73; --accent-soft: #F8EAEC;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Salon</p>
+  <h1>Salon no-show fee calculator: what are no-shows costing you?</h1>
+  <div class="rule"></div>
+  <p class="lede">An empty chair still costs you the rent. Type in your usual ticket and your policy, and see what missed appointments cost you, the fee your policy charges, and how much of it a deposit actually covers.</p>
+
+  <form class="calc" data-calc="salon-no-show-fee-calculator" novalidate>
+    <fieldset>
+      <legend>Your missed appointments</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-ticket">Average ticket</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-ticket" name="ticket" inputmode="decimal" value="65"></div>
+          <span class="hint">The usual missed service</span>
+        </div>
+        <div class="field">
+          <label for="f-minutes">Chair time per visit</label>
+          <div class="inbox"><input id="f-minutes" name="minutes" inputmode="numeric" value="60"><span class="unit">min</span></div>
+          <span class="hint">How long that service holds the chair</span>
+        </div>
+        <div class="field">
+          <label for="f-noshows">No-shows a month</label>
+          <div class="inbox"><input id="f-noshows" name="noshows" inputmode="numeric" value="2"><span class="unit">a month</span></div>
+          <span class="hint">No call, no show</span>
+        </div>
+        <div class="field">
+          <label for="f-late">Late cancels a month</label>
+          <div class="inbox"><input id="f-late" name="late" inputmode="numeric" value="1"><span class="unit">a month</span></div>
+          <span class="hint">Only those inside your notice window</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your policy</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-feetype">Fee is worked out as</label>
+          <div class="inbox"><select id="f-feetype" name="feetype">
+            <option selected>Percent of the ticket</option>
+            <option>Flat dollars</option>
+          </select></div>
+          <span class="hint">Pick one; the other box is ignored</span>
+        </div>
+        <div class="field">
+          <label for="f-feepct">Fee, percent of ticket</label>
+          <div class="inbox"><input id="f-feepct" name="feepct" inputmode="decimal" value="50"><span class="unit">%</span></div>
+          <span class="hint">25-50% is common (rough)</span>
+        </div>
+        <div class="field">
+          <label for="f-feeflat">Flat fee</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-feeflat" name="feeflat" inputmode="decimal" value="40"></div>
+          <span class="hint">Never more than the ticket</span>
+        </div>
+        <div class="field">
+          <label for="f-deposit">Deposit you hold</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-deposit" name="deposit" inputmode="decimal" value="25"></div>
+          <span class="hint">Per booking. 0 = no deposit</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Lost to no-shows a year</div>
+      <div class="big"><b data-out="lost_year" data-format="money0"></b></div>
+      <ul class="rows">
+        <li><span>Missed visits that count, a month</span><b data-out="missed" data-format="num"></b></li>
+        <li><span>Money lost a month</span><b data-out="lost" data-format="money"></b></li>
+        <li><span>Chair hours lost a month</span><b data-out="hrs" data-format="hours"></b></li>
+        <li><span>Chair hours lost a year</span><b data-out="hrs_year" data-format="hours"></b></li>
+        <li><span>Lost per empty chair hour</span><b data-out="per_hour" data-format="money"></b></li>
+        <li><span>Fee per missed visit</span><b data-out="fee" data-format="money"></b></li>
+        <li><span>Deposit kept toward it</span><b data-out="kept" data-format="money"></b></li>
+        <li><span>Still to collect, each</span><b data-out="still" data-format="money"></b></li>
+        <li><span>Deposit to give back, each</span><b data-out="giveback" data-format="money"></b></li>
+        <li><span>Fees to chase a month</span><b data-out="owed" data-format="money"></b></li>
+        <li><span>Fees to chase a year</span><b data-out="owed_year" data-format="money0"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Every no-show counts as a missed visit. A late cancel counts when it comes inside your notice window (say, less than 24 hours), so only type in those. Cancels with enough notice cost no fee and are left out.</p>
+    <p>The fee follows your policy: your percent of the ticket, or your flat fee, but never more than the ticket itself, rounded to the cent. If you hold a deposit, it is kept toward the fee. If the deposit is bigger than the fee, the extra goes back to the client; if it is smaller, the rest is a fee you still have to collect.</p>
+    <p>Money lost is the ticket minus what you kept, for every missed visit. It counts only the deposit, not fees you hope to collect later, because many never get paid. Chair hours lost are the chair time of each missed visit. A year is twelve months like this one. Held and not on the form: no fees waived, nothing collected after the visit.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Most policy guides give you a percent and a template, but never show what no-shows already cost you each month. That number is what makes a policy worth enforcing.</li>
+      <li>A fee you have to text about after the fact is not money in hand. The page shows how much of each fee a deposit covers and what is left to chase.</li>
+      <li>A flat fee can be more than a quick service costs. The fee here stops at the full ticket.</li>
+      <li>Some states limit what you can charge for a service you didn't give, and card processors have their own rules. Check yours before you write the policy down.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page works out one month from averages. The Booth Renter Client Rebooking, No-Show &amp; Win-Back Kit is an Excel workbook (.xlsx). It logs every no-show and late cancel with the fee, deposit and money lost worked out from your own policy, writes the fee-notice texts, flags clients who keep missing, and prints a policy card. It also tracks your rebook rate and builds a win-back list of overdue clients. You can change every number held here.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4611078927">See the Booth Renter Rebooking &amp; No-Show Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4611708655">the booth renter bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="salon" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../booth-rent-break-even-calculator/">booth rent break-even</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/salon-no-show-fee-calculator.js"></script>
+</body>
+</html>

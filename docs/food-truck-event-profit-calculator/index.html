@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Truck Profit Calculator: Is This Event Worth It? | ClearDayTrackers</title>
+<meta name="description" content="Free food truck event profit calculator. Booth fee, application and power fees, helpers, fuel and food cost come off your expected sales, then profit per hour, a slow-day test and an apply-or-skip verdict.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/food-truck-event-profit-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #A63A2B; --accent-soft: #f8e9e6;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Food truck</p>
+  <h1>Food truck profit calculator: how much will this event really make you?</h1>
+  <div class="rule"></div>
+  <p class="lede">A big festival can sell a lot and still pay you less per hour than a quiet lunch spot. This takes your expected sales, takes off the booth fee, the other event fees, food, card fees, helpers and fuel, and divides what is left by every hour the event takes. Then it says apply or skip.</p>
+
+  <form class="calc" data-calc="food-truck-event-profit-calculator" novalidate>
+    <fieldset>
+      <legend>The event</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-sales">Expected sales</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-sales" name="sales" inputmode="decimal" value="6500"></div>
+          <span class="hint">Whole event, before sales tax</span>
+        </div>
+        <div class="field">
+          <label for="f-days">Event days</label>
+          <div class="inbox"><input id="f-days" name="days" inputmode="numeric" value="3"><span class="unit">days</span></div>
+        </div>
+        <div class="field">
+          <label for="f-hours">Hours in all</label>
+          <div class="inbox"><input id="f-hours" name="hours" inputmode="decimal" value="36"><span class="unit">hrs</span></div>
+          <span class="hint">Setup, drive, serving, teardown, waiting</span>
+        </div>
+        <div class="field">
+          <label for="f-helpers">Paid helpers</label>
+          <div class="inbox"><input id="f-helpers" name="helpers" inputmode="numeric" value="2"><span class="unit">people</span></div>
+          <span class="hint">Not counting you. Paid for every hour</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The organizer's fees</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-feetype">Booth fee</label>
+          <div class="inbox"><select id="f-feetype" name="feetype">
+            <option>Flat fee</option>
+            <option>% of sales</option>
+            <option selected>% with flat minimum</option>
+            <option>No booth fee</option>
+          </select></div>
+          <span class="hint">How the organizer charges</span>
+        </div>
+        <div class="field">
+          <label for="f-flat">Flat fee or minimum</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-flat" name="flat" inputmode="decimal" value="350"></div>
+          <span class="hint">0 if it is a % only</span>
+        </div>
+        <div class="field">
+          <label for="f-feepct">Fee % of sales</label>
+          <div class="inbox"><input id="f-feepct" name="feepct" inputmode="decimal" value="15"><span class="unit">%</span></div>
+          <span class="hint">0 if it is a flat fee only</span>
+        </div>
+        <div class="field">
+          <label for="f-fees">Application, power, other fees</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-fees" name="fees" inputmode="decimal" value="165"></div>
+          <span class="hint">Everything else you pay the event</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your numbers</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-food">Food and packaging cost</label>
+          <div class="inbox"><input id="f-food" name="food" inputmode="decimal" value="30"><span class="unit">%</span></div>
+          <span class="hint">Of sales, across your menu</span>
+        </div>
+        <div class="field">
+          <label for="f-target">Target profit per hour</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-target" name="target" inputmode="decimal" value="45"></div>
+          <span class="hint">What a normal service day earns you</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Profit per hour</div>
+      <div class="big"><b data-out="ph" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Booth fee at these sales</span><b data-out="fee" data-format="money"></b></li>
+        <li><span>Profit for the event</span><b data-out="profit" data-format="money"></b></li>
+        <li><span>Per hour if sales drop 25%</span><b data-out="slowph" data-format="money"></b></li>
+        <li><span>Sales to break even</span><b data-out="be_show" data-format="money0"></b></li>
+        <li><span>Sales to reach your target</span><b data-out="tgts_show" data-format="money0"></b></li>
+        <li><span>Verdict</span><b data-out="verdict" data-format="text"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>The booth fee is worked out at your expected sales: the flat fee, your % of sales, or the larger of the two when there is a % with a flat minimum. Then the costs come off: food and packaging at your %, card and app fees at 2.7% of sales, the application, power and other fees, helper pay at $16 an hour for every hour of the event, and $70 a day for fuel, propane and the generator. What is left is profit.</p>
+    <p>Profit divided by the hours in all is what the event pays you per hour. At or above your target, the verdict says Apply. Under it, Skip, with the sales it would need. The slow-day line does the same sum with sales 25% lower, because a rainy afternoon or a thin crowd is common. Break-even sales are where profit is $0; target sales are where profit per hour reaches your target.</p>
+    <p>Held at the kit's usual numbers and not on the form: 2.7% card fees, $16 helper pay, $70 a day for fuel, a 25% slow-day test, and no sales guaranteed by the organizer. Deposits are not a cost here: they count toward the booth fee.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Hours. A three-day festival can take 30 to 40 hours with setup, drive and teardown. Big sales spread over that many hours can pay less than a short lunch.</li>
+      <li>A % fee grows with your sales. At a festival that takes 15% or more (rough), a busy day costs you more in fees too.</li>
+      <li>Application fees, power hookups and generator fuel are small one by one, and real together.</li>
+      <li>Most estimates use the good-day number. The slow-day line shows what happens if the crowd is thinner than promised.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page checks one event. The Food Truck Festival Season Planner &amp; Upfront Cash Kit is an Excel workbook (.xlsx). It lists every event you could apply to with this apply-or-skip verdict, counts down the apply-by dates, flags date clashes, adds up the deposits and fees that leave the bank each month (and the part you can't get back), and keeps a results log for next year's choices. You can change every number held here.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4615542214">See the Food Truck Festival Season Planner on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4615705225">the food truck bundle</a>, or <a href="https://www.etsy.com/listing/4614418697">the event profit and tax set-aside kit</a> (with menu costing) for spots you already work.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="food-truck" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../food-cost-percentage-calculator/">food cost percentage</a>, <a href="../booth-rent-break-even-calculator/">booth rent break-even</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/food-truck-event-profit-calculator.js"></script>
+</body>
+</html>

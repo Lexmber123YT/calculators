@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Session Pricing Calculator: What a Mini Day Really Pays | ClearDayTrackers</title>
+<meta name="description" content="Free photography mini session pricing calculator. Slots times your fee plus extra-image sales, minus day costs and card fees, then every hour counted (setup and editing too) and the slot price that hits your hourly goal.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/mini-session-pricing-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #6B4A2E; --accent-soft: #F5EDE4;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Photography</p>
+  <h1>Mini session pricing calculator: what does a mini day really pay?</h1>
+  <div class="rule"></div>
+  <p class="lede">Twelve families at $150 looks like $1,800 for a morning. Then come the set, the helper, card fees, and the editing and emails for every family. This works out what one mini-session day really pays per working hour, and the slot price that reaches your goal. Christmas minis, fall field minis or a studio day: same math.</p>
+
+  <form class="calc" data-calc="mini-session-pricing-calculator" novalidate>
+    <fieldset>
+      <legend>The day</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-offered">Slots you'll offer</label>
+          <div class="inbox"><input id="f-offered" name="offered" inputmode="numeric" value="12"><span class="unit">slots</span></div>
+          <span class="hint">You're there for every one</span>
+        </div>
+        <div class="field">
+          <label for="f-fill">Slots you expect to fill</label>
+          <div class="inbox"><input id="f-fill" name="fill" inputmode="numeric" value="12"><span class="unit">slots</span></div>
+          <span class="hint">Be honest: past mini days are your best guide</span>
+        </div>
+        <div class="field">
+          <label for="f-minutes">Minutes per slot</label>
+          <div class="inbox"><input id="f-minutes" name="minutes" inputmode="numeric" value="15"><span class="unit">min</span></div>
+          <span class="hint">Including the gap between families</span>
+        </div>
+        <div class="field">
+          <label for="f-price">Price per slot</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-price" name="price" inputmode="decimal" value="150"></div>
+          <span class="hint">What one family pays to book</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Extra-image sales</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-share">Clients who buy more images</label>
+          <div class="inbox"><input id="f-share" name="share" inputmode="decimal" value="35"><span class="unit">%</span></div>
+          <span class="hint">0 if your galleries are all-inclusive</span>
+        </div>
+        <div class="field">
+          <label for="f-spend">What each buyer spends</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-spend" name="spend" inputmode="decimal" value="80"></div>
+          <span class="hint">Example: 4 more images at $20</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Costs and your time</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-daycosts">Day costs</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-daycosts" name="daycosts" inputmode="decimal" value="280"></div>
+          <span class="hint">Location fee, set and props, helper pay</span>
+        </div>
+        <div class="field">
+          <label for="f-setup">Setup, travel, pack-down</label>
+          <div class="inbox"><input id="f-setup" name="setup" inputmode="decimal" value="1.5"><span class="unit">hrs</span></div>
+          <span class="hint">For the whole day</span>
+        </div>
+        <div class="field">
+          <label for="f-perclient">Editing + admin per client</label>
+          <div class="inbox"><input id="f-perclient" name="perclient" inputmode="numeric" value="35"><span class="unit">min</span></div>
+          <span class="hint">Culling, editing, booking, emails, delivery</span>
+        </div>
+        <div class="field">
+          <label for="f-goal">Profit goal per hour</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-goal" name="goal" inputmode="decimal" value="100"></div>
+          <span class="hint">What your working hour should earn</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Profit per working hour</div>
+      <div class="big"><b data-out="per_hour" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Money from slots</span><b data-out="slots_money" data-format="money"></b></li>
+        <li><span>Money from extra images</span><b data-out="x_money" data-format="money"></b></li>
+        <li><span>Money in for the day</span><b data-out="money_in" data-format="money"></b></li>
+        <li><span>Card fees (3%)</span><b data-out="fees" data-format="money"></b></li>
+        <li><span>Day costs + galleries</span><b data-out="costs" data-format="money"></b></li>
+        <li><span>Profit for the day</span><b data-out="profit" data-format="money"></b></li>
+        <li><span>Profit per client</span><b data-out="per_client" data-format="money"></b></li>
+        <li><span>Hours shooting</span><b data-out="shoot_h" data-format="hours"></b></li>
+        <li><span>All working hours</span><b data-out="hours" data-format="hours"></b></li>
+        <li><span>Bookings to cover costs</span><b data-out="breakeven" data-format="text"></b></li>
+        <li><span>Slot price for your goal</span><b data-out="goal_price" data-format="money"></b></li>
+        <li><span>Check</span><b data-out="check" data-format="text"></b></li>
+        <li><span>If half fill</span><b data-out="half" data-format="text"></b></li>
+        <li><span>If three quarters fill</span><b data-out="three" data-format="text"></b></li>
+        <li><span>If every slot fills</span><b data-out="all" data-format="text"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Money in is the slots that fill times your price, plus extra-image sales: the share of clients who buy more, times what each of them spends. Card fees of 3% come off all of it. Costs are your day costs (location, set, helper) plus $4 per client for the gallery and delivery. What is left is the day's profit.</p>
+    <p>Then the hours. Shooting counts every slot you offer, booked or not, because you are standing there for all of them. Add your setup, travel and pack-down hours, and the editing and admin minutes for each family that booked. Profit divided by all those hours is what the day pays you per hour.</p>
+    <p>The slot price for your goal is the price that would make the day pay your hourly goal with the same fills and costs, rounded up to the next $5. "Bookings to cover costs" is how many families it takes before the location, set and helper are paid for. The last three lines show the day if only half, three quarters, or all of your slots fill. Held at the kit's usual numbers and not on the form: 3% card fees and $4 per client for galleries and delivery.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Most advice prices a mini from your full session (about two-thirds of it, or a day rate split by slots). Neither tells you what the day pays per hour once the editing is in.</li>
+      <li>The editing, booking emails and gallery delivery for each family often take longer than the 15 minutes you shot them. Count them.</li>
+      <li>Empty slots still cost you the time. A day that pays well full can look thin at three quarters. Check the bottom lines before you announce.</li>
+      <li>Extra-image sales are real money, but only some clients buy. Put in the share you have actually seen, not your hope.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page plans one mini day. The Photographer Season Cash Flow, Mini Session &amp; Print Sales Kit is an Excel workbook (.xlsx). Its Mini Day Planner compares three setups side by side, a slow-season calendar of mini-day themes feeds a 12-month cash flow, and it tracks galleries, print orders and clients due to re-book. You can change every number held here.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4608774757">See the Photographer Season Cash Flow &amp; Mini Session Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4608818605">the photographer business bundle</a>, with two more photographer kits.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="photography" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../photographer-hourly-rate-calculator/">photographer real hourly rate</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/mini-session-pricing-calculator.js"></script>
+</body>
+</html>

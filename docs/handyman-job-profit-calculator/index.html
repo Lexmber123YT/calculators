@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Profit Calculator: Profit %, Real Pay per Hour | ClearDayTrackers</title>
+<meta name="description" content="Free job profit calculator for handymen. One finished job: real profit, profit percentage, and real pay per hour once drive time, supply runs, truck miles and overhead are counted.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/handyman-job-profit-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #B5452B; --accent-soft: #f9ebe6;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Handyman</p>
+  <h1>Job profit calculator: what did that job really pay you?</h1>
+  <div class="rule"></div>
+  <p class="lede">Price minus parts looks like profit. But the drive, the trip to the store for the part you didn't have, the truck and your monthly bills all came out of that job too. Type one finished job and see the real profit, the profit percentage and what it paid per hour, every hour counted.</p>
+
+  <form class="calc" data-calc="handyman-job-profit-calculator" novalidate>
+    <fieldset>
+      <legend>The job</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-price">What the job brought in</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-price" name="price" inputmode="decimal" value="640"></div>
+          <span class="hint">Price paid, extras included</span>
+        </div>
+        <div class="field">
+          <label for="f-parts">Parts and materials</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-parts" name="parts" inputmode="decimal" value="182"></div>
+          <span class="hint">What you paid. 0 if none</span>
+        </div>
+        <div class="field">
+          <label for="f-site">Hours on site</label>
+          <div class="inbox"><input id="f-site" name="site" inputmode="decimal" value="8"><span class="unit">hrs</span></div>
+          <span class="hint">All of it. 1 hr 15 min = 1.25</span>
+        </div>
+        <div class="field">
+          <label for="f-drive">Drive + supply-run hours</label>
+          <div class="inbox"><input id="f-drive" name="drive" inputmode="decimal" value="2"><span class="unit">hrs</span></div>
+          <span class="hint">There, back, and store runs</span>
+        </div>
+        <div class="field">
+          <label for="f-miles">Miles</label>
+          <div class="inbox"><input id="f-miles" name="miles" inputmode="decimal" value="52"><span class="unit">mi</span></div>
+          <span class="hint">All the driving for this job</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your numbers</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-cpm">Truck cost per mile</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-cpm" name="cpm" inputmode="decimal" value="0.70"></div>
+          <span class="hint">Gas and wear</span>
+        </div>
+        <div class="field">
+          <label for="f-overhead">Monthly overhead</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-overhead" name="overhead" inputmode="decimal" value="900"></div>
+          <span class="hint">Insurance, phone, tools, ads</span>
+        </div>
+        <div class="field">
+          <label for="f-month_hours">Hours you work a month</label>
+          <div class="inbox"><input id="f-month_hours" name="month_hours" inputmode="decimal" value="120"><span class="unit">hrs</span></div>
+          <span class="hint">On site + driving</span>
+        </div>
+        <div class="field">
+          <label for="f-goal">Real hourly you aim for</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-goal" name="goal" inputmode="decimal" value="45"></div>
+          <span class="hint">Kept per hour, after costs</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Real pay per hour, every hour counted</div>
+      <div class="big"><b data-out="hourly" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Brought in</span><b data-out="brought" data-format="money"></b></li>
+        <li><span>Truck</span><b data-out="truck" data-format="money"></b></li>
+        <li><span>Overhead for these hours</span><b data-out="overhead" data-format="money"></b></li>
+        <li><span>Real profit</span><b data-out="profit" data-format="money"></b></li>
+        <li><span>Profit %</span><b data-out="pct" data-format="pct"></b></li>
+        <li><span>Hours, all in</span><b data-out="hrs" data-format="hours"></b></li>
+        <li><span>Overhead per hour</span><b data-out="oh_hr" data-format="money"></b></li>
+        <li><span>Per hour on site only (looks like)</span><b data-out="naive" data-format="money"></b></li>
+        <li><span>Verdict</span><b data-out="verdict" data-format="text"></b></li>
+        <li><span>Price that hits your goal</span><b data-out="need" data-format="money0"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Real profit is what the job brought in, minus parts, minus the truck (miles times your cost per mile), minus overhead. Overhead per hour is your monthly overhead divided by the hours you work in a month, and every hour of this job carries it, the driving too. What is left is your pay and your profit together.</p>
+    <p>Profit % is real profit divided by what the job brought in. Real pay per hour is real profit divided by every hour the job took: on site, driving there and back, and every supply run. The "on site only" line shows the number most people work out, price minus parts over site hours, so you can see how far apart they are.</p>
+    <p>If the job came in under your goal, the last line is the price (rounded up to $5) that would have reached it for the same hours, parts and miles. In the sample, a $640 deck repair with two lumber runs looks like $57 an hour on site, but pays about $35 an hour, every hour counted. Not on the form: free extras you did on site are inside your hours on site; the kit also tracks them and the change orders you bill.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Most job profit calculators stop at price minus labor and materials. For a one-person business, your labor is the profit, so pay per hour is the number to compare.</li>
+      <li>Drive time and supply runs are real hours. On small jobs they can be a fifth of the day or more.</li>
+      <li>The truck costs money per mile, not just gas.</li>
+      <li>Insurance, phone and tools get paid from every job. Spread over your hours, they are a few dollars an hour you don't see on any one receipt.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page checks one job. The Handyman Job Profit &amp; Change Order Kit is an Excel workbook (.xlsx). It keeps every job in a log with the same real hourly, ranks your job types by what they really pay, prices each "while you're here" extra with your markup and minimum, prints a change order the customer signs, and sums each month, hours given away included. You can change every number here.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4607429065">See the Handyman Job Profit &amp; Change Order Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4608002651">the handyman bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="handyman" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../handyman-job-price-calculator/">handyman job price</a>, <a href="../mileage-deduction-calculator/">mileage deduction 2026</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/handyman-job-profit-calculator.js"></script>
+</body>
+</html>
