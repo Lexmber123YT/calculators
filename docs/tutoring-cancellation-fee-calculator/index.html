@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoring Cancellation Fee Calculator: Late Cancels and No-Shows | ClearDayTrackers</title>
+<meta name="description" content="Free tutoring cancellation fee calculator. See the fee your policy gives for a late cancel or no-show, what missed lessons cost you each month, and what the fees win back.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/tutoring-cancellation-fee-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #355C7D; --accent-soft: #E8EEF4;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Tutoring</p>
+  <h1>Tutoring cancellation fee: what late cancels really cost</h1>
+  <div class="rule"></div>
+  <p class="lede">A late cancel costs you an hour you held for that family and can't fill. Most policy templates pick a fee and stop there. This shows what your late cancels and no-shows cost in a month, the fee your rule gives, and how much of the loss the fees actually win back.</p>
+
+  <form class="calc" data-calc="tutoring-cancellation-fee-calculator" novalidate>
+    <fieldset>
+      <legend>Your lessons</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-rate">Rate per hour</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate" name="rate" inputmode="decimal" value="70"></div>
+          <span class="hint">What the family pays per hour</span>
+        </div>
+        <div class="field">
+          <label for="f-hours">Lesson length</label>
+          <div class="inbox"><input id="f-hours" name="hours" inputmode="decimal" value="1.5"><span class="unit">hrs</span></div>
+          <span class="hint">45 minutes is 0.75</span>
+        </div>
+        <div class="field">
+          <label for="f-late">Late cancels a month</label>
+          <div class="inbox"><input id="f-late" name="late" inputmode="numeric" value="2"></div>
+          <span class="hint">Less notice than your rule asks</span>
+        </div>
+        <div class="field">
+          <label for="f-noshows">No-shows a month</label>
+          <div class="inbox"><input id="f-noshows" name="noshows" inputmode="numeric" value="1"></div>
+          <span class="hint">No word at all</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your policy</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-latetype">A late cancel costs</label>
+          <div class="inbox"><select id="f-latetype" name="latetype">
+            <option>Full lesson price</option>
+            <option selected>Half the lesson price</option>
+            <option>Flat fee</option>
+            <option>No fee</option>
+          </select></div>
+          <span class="hint">Your late-cancel rule</span>
+        </div>
+        <div class="field">
+          <label for="f-lateflat">Flat late fee</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-lateflat" name="lateflat" inputmode="decimal" value="25"></div>
+          <span class="hint">Used only for Flat fee</span>
+        </div>
+        <div class="field">
+          <label for="f-nstype">A no-show costs</label>
+          <div class="inbox"><select id="f-nstype" name="nstype">
+            <option selected>Full lesson price</option>
+            <option>Half the lesson price</option>
+            <option>Flat fee</option>
+            <option>No fee</option>
+          </select></div>
+          <span class="hint">Your no-show rule</span>
+        </div>
+        <div class="field">
+          <label for="f-nsflat">Flat no-show fee</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-nsflat" name="nsflat" inputmode="decimal" value="40"></div>
+          <span class="hint">Used only for Flat fee</span>
+        </div>
+        <div class="field">
+          <label for="f-paid">Share of fees paid</label>
+          <div class="inbox"><input id="f-paid" name="paid" inputmode="decimal" value="75"><span class="unit">%</span></div>
+          <span class="hint">How much of each fee you really get</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Lost this month, after fees</div>
+      <div class="big"><b data-out="lost" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>One lesson is worth</span><b data-out="lesson" data-format="money"></b></li>
+        <li><span>Fee for a late cancel</span><b data-out="late_fee" data-format="money"></b></li>
+        <li><span>Fee for a no-show</span><b data-out="ns_fee" data-format="money"></b></li>
+        <li><span>Hours held and not taught</span><b data-out="hours_lost" data-format="hours"></b></li>
+        <li><span>What those hours were worth</span><b data-out="value" data-format="money"></b></li>
+        <li><span>Fees your policy gives</span><b data-out="owed" data-format="money"></b></li>
+        <li><span>Fees you collect</span><b data-out="collected" data-format="money"></b></li>
+        <li><span>Fees left unpaid</span><b data-out="unpaid" data-format="money"></b></li>
+        <li><span>Lost per missed lesson</span><b data-out="per_missed" data-format="money"></b></li>
+        <li><span>A year at this pace</span><b data-out="lost_year" data-format="money0"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>One lesson is worth your rate times its length. Every late cancel and no-show is an hour you held and didn't teach, so the hours lost and their value count both. The fee for each comes from your rule: the full lesson price, half of it, a flat fee or no fee. A late cancel and a no-show can have different rules.</p>
+    <p>Fees collected are your share paid times each fee, rounded to the cent. Fees left unpaid are what your policy gives minus what came in. Lost after fees is the value of the empty hours minus the fees you collected. The year line is the month times 12.</p>
+    <p>This is the kit's Missed-Lesson Costs math. Held at the kit's defaults: a cancel with under 24 hours' notice is late, a late cancel earns no makeup, and a no-show never does. The kit works out the notice hours from when the family told you, so you never have to decide on the spot.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Most policy guides say "24 hours' notice, or pay full or half the lesson". Few show what that is worth to you in dollars each month.</li>
+      <li>A fee you have to chase often never gets paid. Put in an honest share and see the real gap.</li>
+      <li>A no-show is worse than a late cancel: no warning at all. It is fair for it to cost more.</li>
+      <li>Fees aren't the only tool. Many tutors move repeat cases to prepay after a few strikes.</li>
+    </ul>
+    <p>Want to see what your teaching hours really pay? Try the <a href="../tutoring-rate-calculator/">tutoring rate calculator</a>.</p>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>The Tutor Cancellation &amp; Makeup Lesson Kit is an Excel workbook (.xlsx). Log each lesson and when a family cancelled; it works out the notice, the fee your policy gives, whether a makeup was earned and its use-by date. It tracks makeup credits with a cap per term, missed-lesson costs month by month and family by family, strikes before prepay, a one-page signable policy and 11 parent messages. It does not promise any income.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4608078559">See the Tutor Cancellation &amp; Makeup Lesson Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4608303379">the tutoring business bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="tutoring" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../tutoring-package-price-calculator/">tutoring package price</a>, <a href="../salon-no-show-fee-calculator/">salon no-show fee</a>, <a href="../reading-tutor-rate-calculator/">reading tutor rates</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/tutoring-cancellation-fee-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Tutor Rates Calculator: Price per Session and Package | ClearDayTrackers</title>
+<meta name="description" content="Free reading tutor rate calculator. Turn your hourly rate into a price per session, a weekly cost and a full plan quote, with a pay-in-full price and 4, 8 and 12 week options.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/reading-tutor-rate-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #355C7D; --accent-soft: #E8EEF4;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Tutoring</p>
+  <h1>How much should a reading tutor charge?</h1>
+  <div class="rule"></div>
+  <p class="lede">Most reading sessions are 30 to 45 minutes, so an hourly rate is not what a family pays. This turns your rate into a price per session, a cost per week and a whole plan you can quote, with a pay-in-full price if you offer one.</p>
+
+  <form class="calc" data-calc="reading-tutor-rate-calculator" novalidate>
+    <fieldset>
+      <legend>Your rate</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-rate">Hourly rate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate" name="rate" inputmode="decimal" value="55"></div>
+          <span class="hint">Your price for one full hour</span>
+        </div>
+        <div class="field">
+          <label for="f-minutes">Session length</label>
+          <div class="inbox"><input id="f-minutes" name="minutes" inputmode="numeric" value="45"><span class="unit">min</span></div>
+          <span class="hint">15 to 240 minutes</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The plan</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-spw">Sessions a week</label>
+          <div class="inbox"><input id="f-spw" name="spw" inputmode="numeric" value="2"></div>
+          <span class="hint">1 to 7</span>
+        </div>
+        <div class="field">
+          <label for="f-weeks">Weeks</label>
+          <div class="inbox"><input id="f-weeks" name="weeks" inputmode="numeric" value="8"><span class="unit">wks</span></div>
+          <span class="hint">1 to 52</span>
+        </div>
+        <div class="field">
+          <label for="f-disc">Pay-in-full discount</label>
+          <div class="inbox"><input id="f-disc" name="disc" inputmode="decimal" value="10"><span class="unit">%</span></div>
+          <span class="hint">0 if you don't offer one</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Price of one session</div>
+      <div class="big"><b data-out="session_price" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Each week</span><b data-out="week" data-format="money"></b></li>
+        <li><span>Sessions in the plan</span><b data-out="sessions" data-format="num"></b></li>
+        <li><span>Plan price</span><b data-out="total" data-format="money"></b></li>
+        <li><span>Paid in full</span><b data-out="pkg" data-format="money"></b></li>
+        <li><span>Family saves</span><b data-out="saving" data-format="money"></b></li>
+        <li><span>Your hourly rate, paid in full</span><b data-out="rate_after" data-format="money"></b></li>
+        <li><span>4 weeks</span><b data-out="p4" data-format="money"></b></li>
+        <li><span>8 weeks</span><b data-out="p8" data-format="money"></b></li>
+        <li><span>12 weeks</span><b data-out="p12" data-format="money"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>One session is your hourly rate times the session length in minutes, divided by 60, rounded to the cent. At $55 an hour, a 45-minute session is $41.25.</p>
+    <p>The plan is sessions a week times weeks. Its price is the number of sessions times the session price. If you offer a discount for paying the whole plan up front, the pay-in-full price takes that percent off. The 4, 8 and 12 week lines use the same sessions a week, so a family can pick a length.</p>
+    <p>This is the kit's Package Quote math. The kit prints it as a one-page quote with the family's name and your contact details, and lets one family have its own rate.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Most guides give a rough range, often $25 to $80 an hour, with online about $10 less. That tells you the market, not what to quote one family.</li>
+      <li>Short sessions change the math. A family thinks in "per session" and "per week", so say it that way.</li>
+      <li>A pay-in-full discount is a cut to your hourly rate. The line above shows how big.</li>
+      <li>Your own costs and unpaid time still come out of every session. See what you really keep with the <a href="../tutoring-rate-calculator/">tutoring rate calculator</a>.</li>
+    </ul>
+    <p>Pricing a pack of lessons at a discount instead? The <a href="../tutoring-package-price-calculator/">tutoring package price calculator</a> checks what the pack pays per hour.</p>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>The Reading Tutor Kit is an Excel workbook (.xlsx). It keeps a running-record log for every student with accuracy worked out, a progress page for all your students, a printable monthly parent report, this package quote ready to print, and a blank record sheet. Level labels are your own words; it does not promise any reading result.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4635444106">See the Reading Tutor Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4623344989">the tutor billing and tax bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="tutoring" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../tutoring-rate-calculator/">tutoring rate</a>, <a href="../tutoring-package-price-calculator/">tutoring package price</a>, <a href="../tutoring-cancellation-fee-calculator/">tutoring cancellation fee</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/reading-tutor-rate-calculator.js"></script>
+</body>
+</html>

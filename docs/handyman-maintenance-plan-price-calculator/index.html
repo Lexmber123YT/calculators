@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Maintenance Plan Price Calculator for Handymen: Monthly Price | ClearDayTrackers</title>
+<meta name="description" content="Free home maintenance plan price calculator for handymen. Visits, minutes and materials in; a monthly price that keeps your margin out, plus the prepay price and what a member saves.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/handyman-maintenance-plan-price-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #B5452B; --accent-soft: #f9ebe6;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Handyman</p>
+  <h1>How much to charge for a home maintenance plan</h1>
+  <div class="rule"></div>
+  <p class="lede">Most plan prices are copied from someone else's price list, or set at "one-off price minus 15%". Neither checks your own cost per hour and the drive to every visit. Type what one visit takes and get a monthly price that never drops under your margin.</p>
+
+  <form class="calc" data-calc="handyman-maintenance-plan-price-calculator" novalidate>
+    <fieldset>
+      <legend>The plan</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-visits">Visits a year</label>
+          <div class="inbox"><input id="f-visits" name="visits" inputmode="numeric" value="4"></div>
+          <span class="hint">1 to 12</span>
+        </div>
+        <div class="field">
+          <label for="f-minutes">Minutes each visit</label>
+          <div class="inbox"><input id="f-minutes" name="minutes" inputmode="decimal" value="145"><span class="unit">min</span></div>
+          <span class="hint">Tasks plus their to-do list time</span>
+        </div>
+        <div class="field">
+          <label for="f-mat">Materials each visit</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-mat" name="mat" inputmode="decimal" value="26.50"></div>
+          <span class="hint">Filters, batteries, caulk</span>
+        </div>
+        <div class="field">
+          <label for="f-discount">Plan discount</label>
+          <div class="inbox"><input id="f-discount" name="discount" inputmode="decimal" value="15"><span class="unit">%</span></div>
+          <span class="hint">Off one-off prices. 10-15% is common</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your numbers</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-rate">Your hourly rate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate" name="rate" inputmode="decimal" value="85"></div>
+          <span class="hint">What a one-off customer pays</span>
+        </div>
+        <div class="field">
+          <label for="f-hour_cost">What an hour costs you</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-hour_cost" name="hour_cost" inputmode="decimal" value="46"></div>
+          <span class="hint">Your pay + truck, insurance, tools</span>
+        </div>
+        <div class="field">
+          <label for="f-trip">Trip charge (one-off)</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-trip" name="trip" inputmode="decimal" value="49"></div>
+          <span class="hint">Members don't pay it</span>
+        </div>
+        <div class="field">
+          <label for="f-drive">Drive cost per visit</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-drive" name="drive" inputmode="decimal" value="9"></div>
+          <span class="hint">Fuel and wear, round trip</span>
+        </div>
+        <div class="field">
+          <label for="f-margin">Profit margin you want</label>
+          <div class="inbox"><input id="f-margin" name="margin" inputmode="decimal" value="35"><span class="unit">%</span></div>
+          <span class="hint">0 to 80. 30-40% is sound</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Plan price a month</div>
+      <div class="big"><b data-out="monthly" data-format="money0"></b></div>
+      <ul class="rows">
+        <li><span>Price a year (12 payments)</span><b data-out="year" data-format="money"></b></li>
+        <li><span>If they pay the year up front</span><b data-out="prepay" data-format="money"></b></li>
+        <li><span>Same work at one-off prices</span><b data-out="oneoff" data-format="money"></b></li>
+        <li><span>Member saves a year</span><b data-out="saves" data-format="money"></b></li>
+        <li><span>Your cost a year</span><b data-out="cost" data-format="money"></b></li>
+        <li><span>Lowest yearly price for your margin</span><b data-out="floor" data-format="money"></b></li>
+        <li><span>Your profit a year</span><b data-out="profit" data-format="money"></b></li>
+        <li><span>Profit margin</span><b data-out="margin" data-format="pct"></b></li>
+        <li><span>Plan hours a year</span><b data-out="hrs" data-format="hours"></b></li>
+        <li><span>Profit per plan hour</span><b data-out="per_hr" data-format="money"></b></li>
+        <li><span>Profit if they prepay</span><b data-out="prepay_profit" data-format="money"></b></li>
+        <li><span>Verdict</span><b data-out="verdict" data-format="text"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Plan hours a year are visits times the minutes each visit takes. Materials a year are visits times the materials each visit uses. The same work at one-off prices is those hours at your hourly rate, the materials with your usual 20% markup, and a trip charge for every visit.</p>
+    <p>Your cost is the hours at what an hour really costs you (your own pay plus truck, insurance, tools and phone), the materials at cost, and the drive to each visit. The lowest price that keeps your margin is that cost divided by one minus your margin. The monthly price is the larger of the one-off price less your plan discount and that floor, divided by 12 and rounded up to a whole dollar.</p>
+    <p>The prepay price takes 8% off the year (about one month free), rounded to a dollar; that and the 20% materials markup are the kit's defaults, held here. In the sample, a four-visit plan of 145 minutes each works out at $82 a month, and the member saves about $161 a year against one-off prices. The kit builds the visit from a list of tasks (filters, alarms, gutters, dryer vent and more) and how many times a year each is done.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Price lists you find (rough: $50-150 a month for 2-6 visits) belong to other businesses with other costs and other drive times.</li>
+      <li>"One-off price minus 15%" can land under your margin when visits are short and drives are long. Check the floor.</li>
+      <li>Your cost per hour is not your billed rate. Plans are priced against what an hour costs you.</li>
+      <li>Members don't pay a trip charge. Count it in what they save, and count your drive as a cost.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page prices one plan. The Handyman Maintenance Plan &amp; Repeat Client Kit is an Excel workbook (.xlsx). It builds up to 3 plans from a task list, shows what 10 to 100 members would mean for your hours, keeps every client's home on one row, lists who to call this week, prints a plan agreement and spring and fall checklists, and has 9 ready-to-send messages. You can change every number.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4607446460">See the Handyman Maintenance Plan &amp; Repeat Client Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4608002651">the handyman bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="handyman" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+  <p class="more">More free calculators: <a href="../handyman-job-price-calculator/">handyman job price</a>, <a href="../handyman-job-profit-calculator/">job profit</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/handyman-maintenance-plan-price-calculator.js"></script>
+</body>
+</html>

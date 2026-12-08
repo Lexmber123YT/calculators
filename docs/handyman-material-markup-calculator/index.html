@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handyman Markup on Materials Calculator: Markup vs Margin | ClearDayTrackers</title>
+<meta name="description" content="Free handyman materials markup calculator. What to bill for parts, your markup next to the margin it really gives, sales tax on the materials line, and what the job then pays per hour.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/handyman-material-markup-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #B5452B; --accent-soft: #f9ebe6;" data-tax-page>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Handyman</p>
+  <h1>How much should a handyman mark up materials?</h1>
+  <div class="rule"></div>
+  <p class="lede">You drove to the store, picked the part, and you stand behind it. The markup pays for that. But a 20% markup is not a 20% margin, and on a small job your minimum can swallow it whole. Type one job and see the materials line, the margin it really gives, and what the whole job pays per hour.</p>
+
+  <form class="calc" data-calc="handyman-material-markup-calculator" novalidate>
+    <fieldset>
+      <legend>The materials</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-mat">Materials you paid</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-mat" name="mat" inputmode="decimal" value="32"></div>
+          <span class="hint">Your cost for this job. 0 if none</span>
+        </div>
+        <div class="field">
+          <label for="f-markup">Markup on materials</label>
+          <div class="inbox"><input id="f-markup" name="markup" inputmode="decimal" value="20"><span class="unit">%</span></div>
+          <span class="hint">Added to what you paid. 0 to 100</span>
+        </div>
+        <div class="field">
+          <label for="f-tax">Sales tax on materials</label>
+          <div class="inbox"><input id="f-tax" name="tax" inputmode="decimal" value="6"><span class="unit">%</span></div>
+          <span class="hint">0 if you don't charge it</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The rest of the job</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-work">Work price</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-work" name="work" inputmode="decimal" value="240"></div>
+          <span class="hint">Labor or flat prices, no parts</span>
+        </div>
+        <div class="field">
+          <label for="f-hours">Work hours</label>
+          <div class="inbox"><input id="f-hours" name="hours" inputmode="decimal" value="2.75"><span class="unit">hrs</span></div>
+          <span class="hint">On site. 1 hr 15 min = 1.25</span>
+        </div>
+        <div class="field">
+          <label for="f-drive">Drive + supply runs</label>
+          <div class="inbox"><input id="f-drive" name="drive" inputmode="decimal" value="40"><span class="unit">min</span></div>
+          <span class="hint">Round trip, store runs too</span>
+        </div>
+        <div class="field">
+          <label for="f-trip">Trip charge</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-trip" name="trip" inputmode="decimal" value="25"></div>
+          <span class="hint">0 if none</span>
+        </div>
+        <div class="field">
+          <label for="f-minimum">Minimum job charge</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-minimum" name="minimum" inputmode="decimal" value="90"></div>
+          <span class="hint">0 if none</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">Bill for materials</div>
+      <div class="big"><b data-out="mat_billed" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Markup in dollars</span><b data-out="markup_amt" data-format="money"></b></li>
+        <li><span>Margin it gives</span><b data-out="margin" data-format="pct"></b></li>
+        <li><span>Markup for that % as margin</span><b data-out="for_margin" data-format="pct"></b></li>
+        <li><span>Work</span><b data-out="work" data-format="money"></b></li>
+        <li><span>Trip charge</span><b data-out="trip" data-format="money"></b></li>
+        <li><span>Minimum top-up</span><b data-out="topup" data-format="money"></b></li>
+        <li><span>Sales tax on materials</span><b data-out="tax" data-format="money"></b></li>
+        <li><span>Estimate total</span><b data-out="total" data-format="money"></b></li>
+        <li><span>You keep (no tax, no parts)</span><b data-out="kept" data-format="money"></b></li>
+        <li><span>Hours, drive included</span><b data-out="hours" data-format="hours"></b></li>
+        <li><span>Real pay per hour</span><b data-out="real" data-format="money"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>The materials line is what you paid times one plus your markup, to the cent: $32 of parts at 20% is $38.40. Sales tax, if you charge it, is worked out on that materials line only. Then the estimate adds your work price and the trip charge once. If work, materials and trip come to less than your minimum, the difference is added as a top-up.</p>
+    <p>Markup is on your cost; margin is on the price. The margin line shows how much of the materials bill you keep: a 20% markup keeps 16.7%. To keep 20% of the bill, you need a 25% markup (markup = margin / (1 - margin)).</p>
+    <p>You keep the total minus the sales tax (it isn't yours) and minus what you paid for parts. Real pay per hour divides that by the work hours plus the drive and supply-run time. In the sample, a TV mount with two shelves and a picture set bills $38.40 for $32 of parts and pays about $79 an hour once the 40 minutes of driving count. This page prices the job as one line; the kit prices each line from your task menu, rounds each line to the cent and adds them up.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Markup and margin get mixed up. Price parts at "50%" thinking margin, and you keep a third, not half.</li>
+      <li>The ranges you read (rough: 7-20% for builders, 20-50% for small jobs) are for different businesses. A handyman makes more store runs per dollar of parts.</li>
+      <li>On a job under your minimum, the markup adds nothing to the bill. It only moves money from the top-up line to the materials line.</li>
+      <li>Sales tax on materials is not income. Leave it out when you work out what the job paid you.</li>
+    </ul>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>This page checks one job. The Handyman Estimate &amp; Invoice Kit is an Excel workbook (.xlsx). You write the estimate from a menu of 27 common tasks with your markup, trip charge, minimum and optional sales tax, see a private profit check on every estimate, turn it into the invoice with what changed on site, and see who still owes you. You can change every number.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4633993806">See the Handyman Estimate &amp; Invoice Kit on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4608002651">the handyman bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="handyman" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+  <p class="more">More free calculators: <a href="../handyman-job-price-calculator/">handyman job price</a>, <a href="../handyman-job-profit-calculator/">job profit</a>, or <a href="../">see them all</a>.</p>
+  <p class="taxline">General bookkeeping help, not tax or legal advice. Rules differ by state and year; check with a tax preparer.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/handyman-material-markup-calculator.js"></script>
+</body>
+</html>

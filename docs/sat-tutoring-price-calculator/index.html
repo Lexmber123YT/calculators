@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Tutoring Price Calculator: Sessions Needed and What to Quote | ClearDayTrackers</title>
+<meta name="description" content="Free SAT tutoring price calculator for tutors. From the points to gain and the weeks left, see the sessions to plan, the price to quote, a pay-in-full price and whether it fits.">
+<link rel="canonical" href="https://lexmber123yt.github.io/calculators/sat-tutoring-price-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body style="--accent: #355C7D; --accent-soft: #E8EEF4;">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">ClearDay<span>Trackers</span></a>
+  <nav><a href="../">All free calculators</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Free calculators</a> &rsaquo; Tutoring</p>
+  <h1>SAT tutoring cost: what to quote one student</h1>
+  <div class="rule"></div>
+  <p class="lede">An hourly rate is only half a price. What a family really wants to know is the total, and that depends on how many points the student needs and how many weeks are left. This works it out from your own numbers. It works for the ACT too.</p>
+
+  <form class="calc" data-calc="sat-tutoring-price-calculator" novalidate>
+    <fieldset>
+      <legend>The student</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-test">Test</label>
+          <div class="inbox"><select id="f-test" name="test">
+            <option selected>SAT</option>
+            <option>ACT</option>
+          </select></div>
+          <span class="hint">SAT 400-1600, ACT 1-36</span>
+        </div>
+        <div class="field">
+          <label for="f-current">Latest practice score</label>
+          <div class="inbox"><input id="f-current" name="current" inputmode="numeric" value="1230"></div>
+          <span class="hint">SAT total or ACT composite</span>
+        </div>
+        <div class="field">
+          <label for="f-goal">Goal score</label>
+          <div class="inbox"><input id="f-goal" name="goal" inputmode="numeric" value="1400"></div>
+          <span class="hint">The score they are aiming for</span>
+        </div>
+        <div class="field">
+          <label for="f-weeks">Weeks until the test</label>
+          <div class="inbox"><input id="f-weeks" name="weeks" inputmode="numeric" value="9"><span class="unit">wks</span></div>
+          <span class="hint">Round up part weeks</span>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your numbers</legend>
+      <div class="grid">
+        <div class="field">
+          <label for="f-rate">Hourly rate</label>
+          <div class="inbox"><span class="unit">$</span><input id="f-rate" name="rate" inputmode="decimal" value="75"></div>
+          <span class="hint">Your price for one hour</span>
+        </div>
+        <div class="field">
+          <label for="f-minutes">Session length</label>
+          <div class="inbox"><input id="f-minutes" name="minutes" inputmode="numeric" value="60"><span class="unit">min</span></div>
+          <span class="hint">15 to 240 minutes</span>
+        </div>
+        <div class="field">
+          <label for="f-pu">Your planning number</label>
+          <div class="inbox"><input id="f-pu" name="pu" inputmode="decimal" value="1"></div>
+          <span class="hint">Sessions per 10 SAT points (or per 1 ACT point)</span>
+        </div>
+        <div class="field">
+          <label for="f-maxwk">Most sessions a week</label>
+          <div class="inbox"><input id="f-maxwk" name="maxwk" inputmode="numeric" value="3"></div>
+          <span class="hint">That you offer one student</span>
+        </div>
+        <div class="field">
+          <label for="f-disc">Pay-in-full discount</label>
+          <div class="inbox"><input id="f-disc" name="disc" inputmode="decimal" value="5"><span class="unit">%</span></div>
+          <span class="hint">0 if you don't offer one</span>
+        </div>
+      </div>
+    </fieldset>
+    <div class="btnrow"><button class="go" type="submit">Work it out</button></div>
+    <div class="calc-msg" role="alert"></div>
+    <div class="results" aria-live="polite">
+      <div class="big-label">What to quote</div>
+      <div class="big"><b data-out="quote" data-format="money"></b></div>
+      <ul class="rows">
+        <li><span>Points to gain</span><b data-out="pts" data-format="num"></b></li>
+        <li><span>Sessions to plan</span><b data-out="sessions" data-format="num"></b></li>
+        <li><span>Hours of tutoring</span><b data-out="hours" data-format="hours"></b></li>
+        <li><span>Price of one session</span><b data-out="session_price" data-format="money"></b></li>
+        <li><span>Paid in full</span><b data-out="pkg" data-format="money"></b></li>
+        <li><span>Most sessions in one week</span><b data-out="perweek" data-format="num"></b></li>
+        <li><span>Busiest week costs</span><b data-out="week_cost" data-format="money"></b></li>
+        <li><span>Weekly fit</span><b data-out="fit" data-format="text"></b></li>
+      </ul>
+      <div class="flags"></div>
+    </div>
+  </form>
+
+  <section class="prose">
+    <h2>How this works</h2>
+    <p>Points to gain is the goal minus the latest practice score. Your planning number turns points into sessions: for the SAT it is sessions per 10 points, for the ACT sessions per point. Points times that number, rounded up to a whole session, is the sessions to plan.</p>
+    <p>One session is your hourly rate times the minutes, divided by 60. The quote is sessions times the session price. The pay-in-full price takes your discount off the quote. The busiest week is the sessions divided by the weeks left, rounded up. It fits if the sessions are no more than your weekly limit times the weeks.</p>
+    <p>The planning number is yours, from your own students' records. This page supplies no typical gain and promises no score. It is the kit's Plan &amp; Quotes math for one student.</p>
+    <h2>What the usual free answers miss</h2>
+    <ul>
+      <li>Most cost guides give an hourly range. Rough numbers: newer tutors $45 to $80 an hour, experienced ones $80 to $150, big prep companies about $150 to $250. None of that says what one student's plan costs.</li>
+      <li>Packages sold by hours (4, 8, 32) ignore where the student starts. A 50-point gain and a 200-point gain are different jobs.</li>
+      <li>Few check the calendar. Too many sessions in too few weeks is a plan the family can't keep.</li>
+      <li>Practice scores are estimates. Quote from your own track record, not a promised gain.</li>
+    </ul>
+    <p>Want to see what you keep per hour after prep and costs? Try the <a href="../tutoring-rate-calculator/">tutoring rate calculator</a>.</p>
+  </section>
+
+  <aside class="kit">
+    <h2>Want the full kit?</h2>
+    <p>The SAT &amp; ACT Test Prep Score Tracker for Tutors is an Excel workbook (.xlsx). It logs every practice test with section scores, tallies missed questions by skill area, shows this plan and quote for every student at once, and prints a score report for parents, a family quote and a test day plan. Not affiliated with either test's maker, and it promises no score.</p>
+    <a class="cta" href="https://www.etsy.com/listing/4634101645">See the SAT &amp; ACT Test Prep Score Tracker on Etsy</a>
+    <p class="also">Also: <a href="https://www.etsy.com/listing/4623344989">the tutor billing and tax bundle</a>.</p>
+  </aside>
+  <!-- AFFILIATE-SLOT: empty on purpose. Filled later with tools for this trade plus the line "As an Amazon Associate I earn from qualifying purchases." No affiliate links until then. -->
+  <section class="tools-slot" data-affiliate-slot="tutoring" hidden></section>
+
+<!-- signup:start -->
+  <section class="signup" id="free-tracker" data-signup="off" hidden>
+    <h2>Free printable: the Real Pay Week tracker</h2>
+    <p>One page. Write down a week of jobs, costs and hours, and see what you really earned per hour, the drive and the
+      texts included. We email it to you, then send three short pricing tips over two weeks. Unsubscribe any time.</p>
+    <form class="signup-form" method="post" action="SIGNUP_FORM_URL">
+      <label for="su-email">Your email</label>
+      <div class="signup-row">
+        <input id="su-email" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com">
+        <button class="go" type="submit">Send me the tracker</button>
+      </div>
+      <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="locale" value="en">
+      <p class="signup-fine">You'll get one email to confirm first. Your address is kept by our email service, Brevo, and
+        is never sold. <a href="../privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <!-- signup:end -->
+
+  <p class="more">More free calculators: <a href="../tutoring-package-price-calculator/">tutoring package price</a>, <a href="../reading-tutor-rate-calculator/">reading tutor rates</a>, <a href="../tutoring-cancellation-fee-calculator/">tutoring cancellation fee</a>, or <a href="../">see them all</a>.</p>
+  <p class="note">The numbers in the boxes are an example; type your own. Nothing you type in the calculator leaves this page.</p>
+</main>
+
+<footer><div class="wrap">
+  Free calculators from <a href="../">ClearDayTrackers</a>. Rough guides for small-business owners, not advice for your situation.
+</div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/calcs/sat-tutoring-price-calculator.js"></script>
+</body>
+</html>
